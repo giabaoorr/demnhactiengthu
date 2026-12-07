@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hội Ngộ — Đà Lạt | Thư Mời Online</title>
+
+  <!-- ===================================================================== -->
+  <!-- CẤU HÌNH THẺ META OPEN GRAPH (ZALO, MESSENGER, FACEBOOK PREVIEW)      -->
+  <!-- ===================================================================== -->
+  <meta property="og:title" content="Thư Mời Hội Ngộ — Đà Lạt (31/12/2026)" />
+  <meta property="og:description" content="Cuối năm nay — nhân dịp về thăm Đà Lạt, Bích Thuỷ muốn mời các bạn đến giao lưu &quot;cùng hát cho nhau nghe&quot; để đón chào năm mới 2027 tại 7 Hùng Vương, Đà Lạt, Lâm Đồng." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://placehold.co/1200x630/FFFFFF/B8860B?text=TH%C6%AF+M%E1%BB%9CI+%7C+H%E1%BB%98I+NG%E1%BB%98+%C4%90%C3%80+L%E1%BA%A0T" />
+
+  <!-- Google Fonts hỗ trợ tiếng Việt đầy đủ (Playball nghệ thuật, Cormorant Garamond, Great Vibes, Playfair Display) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600&family=Playball&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            goldLight: '#E5C158',
+            goldMain: '#B8860B',
+            goldDark: '#8A5A10',
+            goldBody: '#765212',
+          },
+          fontFamily: {
+            editorial: ['"Cormorant Garamond"', 'serif'],
+            serifTitle: ['"Playfair Display"', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            calligraphy: ['"Playball"', 'cursive'],
+            sansBody: ['"Montserrat"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- tsParticles CDN cho hiệu ứng bụi vàng lấp lánh -->
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+
+  <style>
+    /* Chữ vàng ánh kim Gradient sang trọng trên nền trắng, đảm bảo không cắt xén dấu tiếng Việt */
+    .gold-gradient-text {
+      background: linear-gradient(180deg, #DFB33D 0%, #B8860B 52%, #7A4E0D 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.32;
+      padding-top: 0.14em;
+      padding-bottom: 0.1em;
+      display: inline-block;
+      filter: drop-shadow(0 2px 6px rgba(184, 134, 11, 0.16));
+    }
+
+    /* Hiệu ứng ánh sáng vàng dịu trên nền trắng */
+    .top-gold-bokeh {
+      background:
+        radial-gradient(ellipse 70% 34% at 50% 0%, rgba(212, 175, 55, 0.12) 0%, rgba(229, 193, 88, 0.04) 55%, transparent 80%),
+        radial-gradient(circle at 12% 92%, rgba(212, 175, 55, 0.1) 0%, transparent 32%);
+    }
+
+    /* Nút bấm nền trắng viền & chữ vàng ánh kim có hiệu ứng Shimmer */
+    .btn-gold-shimmer {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #FFFFFF 0%, #FFF9E6 50%, #FFFFFF 100%);
+      color: #8A5A10;
+      border: 1.5px solid #B8860B;
+      box-shadow: 0 4px 20px rgba(184, 134, 11, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-gold-shimmer::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -75%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.28), transparent);
+      transform: rotate(25deg);
+      animation: shimmerSweep 3.4s infinite;
+    }
+
+    .btn-gold-shimmer:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 6px 26px rgba(184, 134, 11, 0.28);
+    }
+
+    @keyframes shimmerSweep {
+      0% { left: -75%; }
+      45% { left: 135%; }
+      100% { left: 135%; }
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.55; transform: scale(0.94); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+
+    .star-twinkle {
+      animation: starTwinkle 3.5s ease-in-out infinite;
+    }
+
+    .star-twinkle-delay {
+      animation: starTwinkle 4.2s ease-in-out 1.4s infinite;
+    }
+
+    /* Hiệu ứng chuyển cảnh mở màn bìa */
+    .cover-curtain {
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), visibility 1s;
+    }
+
+    .cover-curtain.is-opened {
+      opacity: 0;
+      transform: scale(1.06) translateY(-24px);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Hiệu ứng hiện nội dung thiệp chính */
+    .invitation-reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 1.1s ease 0.25s, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+    }
+
+    .invitation-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-goldDark font-editorial selection:bg-goldLight/40 selection:text-goldDark">
+
+  <!-- ===================================================================== -->
+  <!-- MÀN HÌNH BÌA (COVER SCREEN) - CHỈ HIỂN THỊ "THƯ MỜI"                 -->
+  <!-- ===================================================================== -->
+  <div
+    id="coverOverlay"
+    class="cover-curtain fixed inset-0 z-40 flex items-center justify-center bg-white px-4 py-6"
+  >
+    <div class="top-gold-bokeh pointer-events-none absolute inset-0"></div>
+
+    <!-- Khung thiệp bìa đóng thanh lịch trên nền trắng -->
+    <div
+      id="coverCard"
+      class="relative flex min-h-[480px] w-full max-w-[430px] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border border-goldMain/45 bg-white px-6 py-16 text-center shadow-[0_14px_54px_rgba(184,134,11,0.14)]"
+    >
+      <!-- Khung viền chỉ mảnh nghệ thuật bên trong -->
+      <div class="pointer-events-none absolute inset-3 rounded-xl border border-goldMain/20 z-10"></div>
+
+      <!-- Background: Một cây hoa vàng mọc từ góc dưới bên trái vươn lên toàn thiệp bìa -->
+      <svg class="pointer-events-none absolute inset-0 h-full w-full z-0" viewBox="0 0 430 480" preserveAspectRatio="xMinYMax slice" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="coverStemGrad" x1="0" y1="1" x2="0.6" y2="0">
+            <stop offset="0%" stop-color="#8A5A10" stop-opacity="0.58"/>
+            <stop offset="55%" stop-color="#B8860B" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.32"/>
+          </linearGradient>
+          <radialGradient id="coverPetalGrad" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="#FFF2B2" stop-opacity="0.95"/>
+            <stop offset="65%" stop-color="#E5C158" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#B8860B" stop-opacity="0.45"/>
+          </radialGradient>
+          <g id="coverBlossomLg">
+            <ellipse cx="0" cy="-9" rx="4.5" ry="7.5" fill="url(#coverPetalGrad)"/>
+            <ellipse cx="0" cy="-9" rx="4.5" ry="7.5" fill="url(#coverPetalGrad)" transform="rotate(72)"/>
+            <ellipse cx="0" cy="-9" rx="4.5" ry="7.5" fill="url(#coverPetalGrad)" transform="rotate(144)"/>
+            <ellipse cx="0" cy="-9" rx="4.5" ry="7.5" fill="url(#coverPetalGrad)" transform="rotate(216)"/>
+            <ellipse cx="0" cy="-9" rx="4.5" ry="7.5" fill="url(#coverPetalGrad)" transform="rotate(288)"/>
+            <circle cx="0" cy="0" r="2.8" fill="#9A6B16" opacity="0.85"/>
+          </g>
+          <g id="coverBlossomSm">
+            <ellipse cx="0" cy="-6" rx="3.1" ry="5.2" fill="url(#coverPetalGrad)"/>
+            <ellipse cx="0" cy="-6" rx="3.1" ry="5.2" fill="url(#coverPetalGrad)" transform="rotate(72)"/>
+            <ellipse cx="0" cy="-6" rx="3.1" ry="5.2" fill="url(#coverPetalGrad)" transform="rotate(144)"/>
+            <ellipse cx="0" cy="-6" rx="3.1" ry="5.2" fill="url(#coverPetalGrad)" transform="rotate(216)"/>
+            <ellipse cx="0" cy="-6" rx="3.1" ry="5.2" fill="url(#coverPetalGrad)" transform="rotate(288)"/>
+            <circle cx="0" cy="0" r="1.9" fill="#9A6B16" opacity="0.8"/>
+          </g>
+        </defs>
+
+        <!-- Thân chính & các nhánh vươn từ góc dưới bên trái lên khắp thiệp -->
+        <path d="M-8 488 C22 430, 48 370, 36 295 C24 220, 46 145, 92 86 C135 32, 205 26, 286 42" stroke="url(#coverStemGrad)" stroke-width="5.2" stroke-linecap="round"/>
+        <path d="M18 442 C68 418, 114 422, 168 442" stroke="url(#coverStemGrad)" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M35 335 C74 300, 108 286, 148 284" stroke="url(#coverStemGrad)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M34 238 C64 195, 102 168, 145 154" stroke="url(#coverStemGrad)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M68 122 C110 94, 152 82, 206 88" stroke="url(#coverStemGrad)" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M138 48 C180 28, 224 22, 260 28" stroke="url(#coverStemGrad)" stroke-width="1.4" stroke-linecap="round"/>
+
+        <!-- Lá vàng thanh mảnh -->
+        <g fill="#C9A23F" opacity="0.32">
+          <path d="M52 385 Q74 368 88 386 Q68 398 52 385 Z"/>
+          <path d="M108 424 Q132 412 146 430 Q124 438 108 424 Z"/>
+          <path d="M72 308 Q96 286 114 298 Q92 318 72 308 Z"/>
+          <path d="M62 204 Q88 182 106 194 Q84 214 62 204 Z"/>
+          <path d="M126 98 Q152 78 172 90 Q148 108 126 98 Z"/>
+          <path d="M214 38 Q242 26 258 42 Q232 52 214 38 Z"/>
+        </g>
+
+        <!-- Hoa vàng nở rộ dọc thân & vòm cây -->
+        <use href="#coverBlossomLg" transform="translate(26, 422) scale(1.15)"/>
+        <use href="#coverBlossomSm" transform="translate(66, 422) rotate(20)"/>
+        <use href="#coverBlossomLg" transform="translate(124, 430) scale(0.9)"/>
+        <use href="#coverBlossomSm" transform="translate(166, 442) rotate(-15)"/>
+
+        <use href="#coverBlossomLg" transform="translate(38, 336) rotate(12)"/>
+        <use href="#coverBlossomSm" transform="translate(88, 298) rotate(35)"/>
+        <use href="#coverBlossomLg" transform="translate(142, 286) scale(0.82)"/>
+
+        <use href="#coverBlossomLg" transform="translate(36, 238) scale(1.05)"/>
+        <use href="#coverBlossomSm" transform="translate(76, 192) rotate(18)"/>
+        <use href="#coverBlossomSm" transform="translate(122, 162) rotate(-22)"/>
+
+        <use href="#coverBlossomLg" transform="translate(78, 114) scale(1.1)"/>
+        <use href="#coverBlossomSm" transform="translate(132, 86) rotate(28)"/>
+        <use href="#coverBlossomLg" transform="translate(186, 62) scale(0.92)"/>
+        <use href="#coverBlossomSm" transform="translate(242, 42) rotate(14)"/>
+        <use href="#coverBlossomLg" transform="translate(284, 44) scale(0.78)"/>
+
+        <!-- Nụ & cánh hoa bay nhẹ -->
+        <circle cx="195" cy="112" r="3" fill="#D4AF37" opacity="0.45"/>
+        <circle cx="322" cy="64" r="2.4" fill="#E5C158" opacity="0.55"/>
+        <ellipse cx="348" cy="96" rx="2.5" ry="4.5" transform="rotate(35 348 96)" fill="#E5C158" opacity="0.45"/>
+        <ellipse cx="292" cy="148" rx="2.2" ry="4" transform="rotate(-25 292 148)" fill="#D4AF37" opacity="0.38"/>
+      </svg>
+
+      <!-- BÊN NGOÀI CHỈ ĐỂ "THƯ MỜI" -->
+      <div class="relative z-10 flex flex-col items-center gap-7">
+        <svg class="star-twinkle h-6 w-6 text-goldMain" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+        </svg>
+
+        <h1 class="font-script gold-gradient-text px-4 text-6xl sm:text-7xl tracking-normal">
+          Thư Mời
+        </h1>
+
+        <button
+          id="openInvitationBtn"
+          type="button"
+          class="btn-gold-shimmer font-editorial rounded-full px-8 py-3 text-sm sm:text-[15px] font-bold uppercase tracking-[0.22em] cursor-pointer"
+        >
+          ✦ Mở Thư Mời ✦
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- NỘI DUNG THIỆP CHÍNH (MAIN INTERACTIVE POSTER INVITATION)             -->
+  <!-- ===================================================================== -->
+  <main id="mainInvitation" class="invitation-reveal relative min-h-screen w-full bg-white py-6 px-3 sm:px-6 flex justify-center items-start">
+
+    <!-- Khung Thiệp Dọc Chuẩn Tỉ Lệ Poster Sang Trọng - Nền Trắng Chữ Vàng -->
+    <article class="relative w-full max-w-[540px] overflow-hidden rounded-2xl border border-goldMain/45 bg-white shadow-[0_16px_64px_rgba(184,134,11,0.14)]">
+
+      <!-- Viền chỉ mảnh thanh lịch bên trong thiệp -->
+      <div class="pointer-events-none absolute inset-3 rounded-xl border border-goldMain/20 z-20"></div>
+
+      <!-- Lớp ánh sáng vàng dịu -->
+      <div class="top-gold-bokeh pointer-events-none absolute inset-0 z-0"></div>
+
+      <!-- Background: Duy nhất MỘT CÂY HOA VÀNG vươn từ dưới góc trái đi lên toàn thư -->
+      <svg class="pointer-events-none absolute inset-0 h-full w-full z-0" viewBox="0 0 500 1000" preserveAspectRatio="xMinYMax slice" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="mainStemGrad" x1="0" y1="1" x2="0.45" y2="0">
+            <stop offset="0%" stop-color="#8A5A10" stop-opacity="0.55"/>
+            <stop offset="50%" stop-color="#B8860B" stop-opacity="0.42"/>
+            <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.30"/>
+          </linearGradient>
+          <radialGradient id="mainPetalGrad" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="#FFF5C0" stop-opacity="0.95"/>
+            <stop offset="65%" stop-color="#E5C158" stop-opacity="0.70"/>
+            <stop offset="100%" stop-color="#B8860B" stop-opacity="0.42"/>
+          </radialGradient>
+
+          <!-- Cụm hoa vàng 5 cánh lớn & vừa -->
+          <g id="mainBlossomLg">
+            <ellipse cx="0" cy="-10.5" rx="5.2" ry="8.8" fill="url(#mainPetalGrad)"/>
+            <ellipse cx="0" cy="-10.5" rx="5.2" ry="8.8" fill="url(#mainPetalGrad)" transform="rotate(72)"/>
+            <ellipse cx="0" cy="-10.5" rx="5.2" ry="8.8" fill="url(#mainPetalGrad)" transform="rotate(144)"/>
+            <ellipse cx="0" cy="-10.5" rx="5.2" ry="8.8" fill="url(#mainPetalGrad)" transform="rotate(216)"/>
+            <ellipse cx="0" cy="-10.5" rx="5.2" ry="8.8" fill="url(#mainPetalGrad)" transform="rotate(288)"/>
+            <circle cx="0" cy="0" r="3.2" fill="#9A6B16" opacity="0.82"/>
+            <circle cx="0" cy="-4.5" r="0.9" fill="#8A5A10" opacity="0.7"/>
+            <circle cx="4.2" cy="-1.5" r="0.9" fill="#8A5A10" opacity="0.7"/>
+            <circle cx="2.6" cy="3.6" r="0.9" fill="#8A5A10" opacity="0.7"/>
+            <circle cx="-2.6" cy="3.6" r="0.9" fill="#8A5A10" opacity="0.7"/>
+            <circle cx="-4.2" cy="-1.5" r="0.9" fill="#8A5A10" opacity="0.7"/>
+          </g>
+          <g id="mainBlossomSm">
+            <ellipse cx="0" cy="-6.8" rx="3.4" ry="5.8" fill="url(#mainPetalGrad)"/>
+            <ellipse cx="0" cy="-6.8" rx="3.4" ry="5.8" fill="url(#mainPetalGrad)" transform="rotate(72)"/>
+            <ellipse cx="0" cy="-6.8" rx="3.4" ry="5.8" fill="url(#mainPetalGrad)" transform="rotate(144)"/>
+            <ellipse cx="0" cy="-6.8" rx="3.4" ry="5.8" fill="url(#mainPetalGrad)" transform="rotate(216)"/>
+            <ellipse cx="0" cy="-6.8" rx="3.4" ry="5.8" fill="url(#mainPetalGrad)" transform="rotate(288)"/>
+            <circle cx="0" cy="0" r="2.1" fill="#9A6B16" opacity="0.8"/>
+          </g>
+        </defs>
+
+        <!-- Thân cây hoa vàng chính vươn từ góc dưới trái (0, 1000) đi lên suốt chiều dài thiệp và uốn lượn phía trên -->
+        <path d="M-12 1012 C28 935, 58 860, 42 760 C24 650, 56 540, 38 425 C22 315, 42 205, 94 115 C142 32, 232 24, 345 48" stroke="url(#mainStemGrad)" stroke-width="6.5" stroke-linecap="round"/>
+
+        <!-- Nhánh dưới bên trái vươn ngang nhẹ -->
+        <path d="M22 938 C78 905, 134 912, 195 944" stroke="url(#mainStemGrad)" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M105 916 C128 886, 152 872, 176 868" stroke="url(#mainStemGrad)" stroke-width="1.8" stroke-linecap="round"/>
+
+        <!-- Nhánh tầng thấp (khoảng y=760) -->
+        <path d="M41 785 C86 742, 128 720, 175 712" stroke="url(#mainStemGrad)" stroke-width="2.8" stroke-linecap="round"/>
+
+        <!-- Nhánh tầng giữa dưới (khoảng y=580) -->
+        <path d="M40 605 C82 556, 122 528, 165 516" stroke="url(#mainStemGrad)" stroke-width="2.4" stroke-linecap="round"/>
+
+        <!-- Nhánh tầng giữa trên (khoảng y=400) -->
+        <path d="M36 420 C76 368, 118 336, 162 320" stroke="url(#mainStemGrad)" stroke-width="2.3" stroke-linecap="round"/>
+
+        <!-- Nhánh tầng trên (khoảng y=230) -->
+        <path d="M58 242 C104 196, 152 170, 208 162" stroke="url(#mainStemGrad)" stroke-width="2.1" stroke-linecap="round"/>
+
+        <!-- Nhánh vòm trên đỉnh thiệp -->
+        <path d="M128 74 C184 42, 246 28, 305 32" stroke="url(#mainStemGrad)" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M235 34 C282 48, 326 70, 366 96" stroke="url(#mainStemGrad)" stroke-width="1.4" stroke-linecap="round"/>
+
+        <!-- Lá vàng thanh mảnh dọc theo thân & các nhánh -->
+        <g fill="#C9A23F" opacity="0.28">
+          <path d="M54 904 Q82 884 100 904 Q74 918 54 904 Z"/>
+          <path d="M135 922 Q162 908 178 926 Q152 936 135 922 Z"/>
+          <path d="M78 744 Q108 716 130 730 Q104 754 78 744 Z"/>
+          <path d="M74 560 Q104 532 126 546 Q100 570 74 560 Z"/>
+          <path d="M72 378 Q102 350 124 364 Q98 388 72 378 Z"/>
+          <path d="M104 198 Q134 172 156 184 Q130 208 104 198 Z"/>
+          <path d="M185 52 Q216 32 238 46 Q210 64 185 52 Z"/>
+          <path d="M286 44 Q316 30 334 46 Q308 58 286 44 Z"/>
+        </g>
+
+        <!-- Hoa vàng nở rộ ở gốc dưới bên trái -->
+        <use href="#mainBlossomLg" transform="translate(26, 924) scale(1.2)"/>
+        <use href="#mainBlossomSm" transform="translate(68, 916) rotate(22)"/>
+        <use href="#mainBlossomLg" transform="translate(124, 924) scale(0.95) rotate(-14)"/>
+        <use href="#mainBlossomSm" transform="translate(174, 872) rotate(30)"/>
+        <use href="#mainBlossomSm" transform="translate(194, 944) rotate(-8)"/>
+
+        <!-- Hoa vàng leo dọc thân bên trái -->
+        <use href="#mainBlossomLg" transform="translate(42, 786) rotate(12)"/>
+        <use href="#mainBlossomSm" transform="translate(106, 738) rotate(36)"/>
+        <use href="#mainBlossomLg" transform="translate(168, 712) scale(0.76)"/>
+
+        <use href="#mainBlossomLg" transform="translate(38, 606) scale(0.95) rotate(-18)"/>
+        <use href="#mainBlossomSm" transform="translate(102, 548) rotate(24)"/>
+        <use href="#mainBlossomSm" transform="translate(158, 518) rotate(-10)"/>
+
+        <use href="#mainBlossomLg" transform="translate(36, 418) scale(1.02) rotate(15)"/>
+        <use href="#mainBlossomSm" transform="translate(96, 360) rotate(28)"/>
+        <use href="#mainBlossomSm" transform="translate(156, 322) rotate(-20)"/>
+
+        <use href="#mainBlossomLg" transform="translate(56, 240) scale(1.05) rotate(8)"/>
+        <use href="#mainBlossomSm" transform="translate(124, 184) rotate(34)"/>
+        <use href="#mainBlossomSm" transform="translate(196, 162) rotate(-16)"/>
+
+        <!-- Vòm hoa vàng trên đỉnh thiệp -->
+        <use href="#mainBlossomLg" transform="translate(96, 114) scale(1.12)"/>
+        <use href="#mainBlossomSm" transform="translate(152, 68) rotate(20)"/>
+        <use href="#mainBlossomLg" transform="translate(216, 46) scale(0.94) rotate(14)"/>
+        <use href="#mainBlossomSm" transform="translate(278, 38) rotate(-18)"/>
+        <use href="#mainBlossomLg" transform="translate(342, 54) scale(0.82) rotate(26)"/>
+        <use href="#mainBlossomSm" transform="translate(372, 96) rotate(12)"/>
+
+        <!-- Nụ & cánh hoa vàng rơi nhẹ tự nhiên trên nền thiệp -->
+        <circle cx="404" cy="118" r="2.8" fill="#D4AF37" opacity="0.48"/>
+        <ellipse cx="426" cy="166" rx="2.6" ry="4.8" transform="rotate(34 426 166)" fill="#E5C158" opacity="0.46"/>
+        <ellipse cx="388" cy="242" rx="2.2" ry="4.2" transform="rotate(-22 388 242)" fill="#D4AF37" opacity="0.34"/>
+        <ellipse cx="442" cy="480" rx="2.4" ry="4.5" transform="rotate(28 442 480)" fill="#E5C158" opacity="0.32"/>
+        <ellipse cx="412" cy="865" rx="2.8" ry="5" transform="rotate(-30 412 865)" fill="#D4AF37" opacity="0.36"/>
+        <circle cx="242" cy="942" r="2.5" fill="#E5C158" opacity="0.4"/>
+      </svg>
+
+      <!-- Canvas hiệu ứng bụi vàng rơi (tsParticles) -->
+      <div id="tsparticles-gold" class="pointer-events-none absolute inset-x-0 top-0 h-[400px] z-0"></div>
+
+      <!-- Nội dung bên trong thiệp -->
+      <div class="relative z-10 flex flex-col items-center px-5 sm:px-8 pt-16 pb-14 text-center">
+
+        <!-- Nhãn nhỏ phía trên -->
+        <p class="font-editorial inline-block rounded-full bg-white/75 px-4 py-0.5 backdrop-blur-[1px] text-sm sm:text-[16px] font-bold uppercase tracking-[0.3em] text-goldMain mb-2">
+          Trân Trọng Kính Mời
+        </p>
+
+        <!-- KHỐI TIÊU ĐỀ CHÍNH: "HỘI NGỘ" PHONG CÁCH NGHỆ THUẬT -->
+        <header class="relative w-full py-1">
+          <h1 class="font-script gold-gradient-text px-5 text-[4.85rem] sm:text-[6rem] tracking-normal">
+            Hội Ngộ
+          </h1>
+        </header>
+
+        <!-- NGÀY TỔ CHỨC NỔI BẬT + 2 NGÔI SAO 4 CÁNH HAI BÊN -->
+        <section class="relative w-full mt-2 mb-5 flex items-center justify-center">
+          <svg class="star-twinkle h-5 w-5 sm:h-6 sm:w-6 text-goldMain mr-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+          </svg>
+
+          <p class="font-editorial gold-gradient-text text-2xl sm:text-[1.95rem] font-bold tracking-[0.18em] uppercase">
+            31 • 12 • 2026
+          </p>
+
+          <svg class="star-twinkle-delay h-5 w-5 sm:h-6 sm:w-6 text-goldMain ml-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+          </svg>
+        </section>
+
+        <!-- Đường phân cách nghệ thuật -->
+        <div class="mt-2 mb-6 flex w-4/5 items-center justify-center gap-3">
+          <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-goldMain/45"></div>
+          <span class="text-goldMain text-xs">❦</span>
+          <div class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-goldMain/45"></div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- NỘI DUNG LỜI MỜI CHÍNH THỨC - CĂN CHỈNH NGHỆ THUẬT              -->
+        <!-- =============================================================== -->
+        <section class="w-full rounded-2xl border border-goldMain/25 bg-white/82 px-4 sm:px-6 py-7 backdrop-blur-[2px] shadow-[0_6px_28px_rgba(184,134,11,0.07)]">
+          <div class="space-y-4 font-calligraphy text-[19.5px] sm:text-[22px] font-normal leading-[1.72] tracking-[0.01em] text-goldBody text-center">
+            <p class="[text-wrap:balance]">
+              Cuối năm nay — nhân dịp về thăm Đà&nbsp;Lạt,<br class="hidden sm:inline" />
+              <span class="text-goldDark">Bích&nbsp;Thuỷ</span> muốn mời các bạn đến giao&nbsp;lưu<br class="hidden sm:inline" />
+              <span class="text-goldDark">“cùng hát cho nhau&nbsp;nghe”</span><br class="hidden sm:inline" />
+              để đón chào năm mới&nbsp;2027.
+            </p>
+            <p class="[text-wrap:balance]">
+              Với thời tiết se lạnh cuối năm của xứ&nbsp;Mimosa,<br class="hidden sm:inline" />
+              được gặp lại đầy đủ các&nbsp;bạn…<br class="hidden sm:inline" />
+              <span class="text-goldDark">sẽ làm ấm lòng kẻ tha&nbsp;phương!</span>
+            </p>
+          </div>
+
+          <!-- Khung thông tin Thời gian gọn một dòng -->
+          <div class="my-6 border-y border-goldMain/25 bg-[#FFFCF3]/75 py-3.5 px-3 sm:px-5 rounded-lg">
+            <p class="font-calligraphy text-[17.5px] sm:text-[21.5px] font-normal tracking-wide text-goldDark whitespace-nowrap">
+              Tiệc nhẹ: 31/12/2026 <span class="mx-2 text-goldMain/70">•</span> Vào lúc: 20h
+            </p>
+          </div>
+
+          <!-- Chữ ký kết thúc đồng bộ kiểu chữ -->
+          <div class="flex items-center justify-center gap-3 pt-1">
+            <span class="text-goldMain/80 text-xs">✦</span>
+            <p class="font-calligraphy text-[24px] sm:text-[27px] font-normal tracking-wide text-goldDark">
+              Thân Mời
+            </p>
+            <span class="text-goldMain/80 text-xs">✦</span>
+          </div>
+        </section>
+
+        <!-- Đường phân cách mảnh: ĐỊA ĐIỂM & BẢN ĐỒ -->
+        <div class="mt-8 mb-4 flex w-full items-center justify-center gap-3">
+          <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-goldMain/45"></div>
+          <span class="text-goldMain text-xs">✦</span>
+          <span class="font-editorial text-xs sm:text-[13px] font-bold uppercase tracking-[0.28em] text-goldDark">Bản Đồ Chỉ Đường</span>
+          <span class="text-goldMain text-xs">✦</span>
+          <div class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-goldMain/45"></div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- MỤC ĐỊA ĐIỂM & BẢN ĐỒ HIỂN THỊ TRỰC TIẾP TRÊN MẶT THIỆP         -->
+        <!-- =============================================================== -->
+        <section class="w-full space-y-3.5">
+          <div class="inline-block rounded-xl bg-white/80 px-4 py-1.5 backdrop-blur-[1.5px] space-y-1">
+            <h2 class="font-calligraphy text-[27px] sm:text-[32px] font-normal tracking-wide text-goldDark">
+              Phòng Trà Tiếng Thu
+            </h2>
+            <p class="font-calligraphy text-[18.5px] sm:text-[21px] font-normal leading-relaxed text-goldBody">
+              Số 07 Hùng Vương, Phường 10, TP. Đà Lạt, Lâm Đồng
+            </p>
+            <p class="font-calligraphy text-[16.5px] sm:text-[18px] font-normal text-goldMain">
+              (Gần Bảo tàng Lâm Đồng &amp; Hồ Xuân Hương)
+            </p>
+          </div>
+
+          <!-- Khung nhúng Google Maps phong cách sáng hài hòa nền trắng -->
+          <div class="mx-auto w-full overflow-hidden rounded-xl border border-goldMain/40 bg-white shadow-[0_6px_22px_rgba(184,134,11,0.12)]">
+            <iframe
+              title="Bản đồ Phòng Trà Tiếng Thu Đà Lạt"
+              src="https://maps.google.com/maps?q=Ph%C3%B2ng%20Tr%C3%A0%20Ti%E1%BA%BFng%20Thu%2C%2007%20H%C3%B9ng%20V%C6%B0%C6%A1ng%2C%20Ph%C6%B0%E1%BB%9Dng%2010%2C%20%C4%90%C3%A0%20L%E1%BA%A1t&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              class="h-44 w-full border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+
+          <!-- Liên kết chữ tinh tế mở Google Maps -->
+          <div class="pt-1">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Ph%C3%B2ng+Tr%C3%A0+Ti%E1%BA%BFng+Thu,+07+H%C3%B9ng+V%C6%B0%C6%A1ng,+Ph%C6%B0%E1%BB%9Dng+10,+%C4%90%C3%A0+L%E1%BA%A1t"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-calligraphy inline-flex items-center gap-1.5 rounded-md bg-white/85 px-3 py-0.5 backdrop-blur-[1.5px] border-b border-goldMain/55 text-[18px] sm:text-[20px] font-normal tracking-wide text-goldDark hover:border-goldDark hover:text-goldMain transition"
+            >
+              <span>Mở chỉ đường trên Google Maps</span>
+              <span class="font-editorial text-sm">↗</span>
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </article>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC: BỤI VÀNG & MỞ THIỆP                                 -->
+  <!-- ===================================================================== -->
+  <script>
+    /* =====================================================================
+     * 1. KHỞI TẠO HIỆU ỨNG BỤI VÀNG LẤP LÁNH (tsParticles) Ở ĐẦU THIỆP
+     * ===================================================================== */
+    async function initGoldParticles() {
+      if (typeof tsParticles === 'undefined') return;
+      try {
+        await tsParticles.load('tsparticles-gold', {
+          fullScreen: { enable: false },
+          background: { color: 'transparent' },
+          fpsLimit: 60,
+          particles: {
+            number: {
+              value: 54,
+              density: { enable: true, area: 420 },
+            },
+            color: {
+              value: ['#D4AF37', '#B8860B', '#E5C158', '#996515'],
+            },
+            shape: {
+              type: 'circle',
+            },
+            opacity: {
+              value: { min: 0.18, max: 0.78 },
+              animation: {
+                enable: true,
+                speed: 1.3,
+                minimumValue: 0.1,
+                sync: false,
+              },
+            },
+            size: {
+              value: { min: 1.1, max: 3.1 },
+              animation: {
+                enable: true,
+                speed: 1.8,
+                minimumValue: 0.6,
+                sync: false,
+              },
+            },
+            move: {
+              enable: true,
+              speed: { min: 0.2, max: 0.75 },
+              direction: 'bottom',
+              random: true,
+              straight: false,
+              outModes: {
+                default: 'out',
+              },
+            },
+          },
+          detectRetina: true,
+        });
+      } catch (error) {
+        console.warn('tsParticles fallback:', error);
+      }
+    }
+
+    /* =====================================================================
+     * 2. XỬ LÝ TƯƠNG TÁC MỞ THIỆP
+     * ===================================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      initGoldParticles();
+
+      const coverOverlay = document.getElementById('coverOverlay');
+      const coverCard = document.getElementById('coverCard');
+      const openInvitationBtn = document.getElementById('openInvitationBtn');
+      const mainInvitation = document.getElementById('mainInvitation');
+
+      const openInvitation = () => {
+        coverOverlay.classList.add('is-opened');
+        mainInvitation.classList.add('is-visible');
+      };
+
+      openInvitationBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openInvitation();
+      });
+
+      coverCard.addEventListener('click', openInvitation);
+    });
+  </script>
+</body>
+</html>
